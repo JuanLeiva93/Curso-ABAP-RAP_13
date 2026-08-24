@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_RESERVA_13'
+@MappingRole: true
+define role ZC_RESERVA_13 {
+  grant select on ZC_RESERVA_13
+  where INHERITING CONDITIONS FROM ENTITY ZR_RESERVA_13 REPLACING { ROOT WITH _BaseEntity };
+}

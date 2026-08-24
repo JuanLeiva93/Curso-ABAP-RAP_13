@@ -1,0 +1,61 @@
+managed implementation in class ZBP_R_INCIDENCIA_13 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_INCIDENCIA_13 alias ZrIncidencia12
+persistent table zincidencia_13
+extensible
+draft table zincidencia_13_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( mandatory : create )
+  IdIncidencia,
+  Titulo;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt,
+  FechaCierre;
+
+  field ( readonly : update )
+  IdIncidencia;
+
+
+  create;
+  determination InicializarIncidencia on modify { create; }
+  update;
+  delete;
+
+  action CerrarIncidencia result [1] $self;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zincidencia_13 corresponding extensible
+    {
+      IdIncidencia       = ID_INCIDENCIA;
+      Titulo             = TITULO;
+      Descripcion        = DESCRIPCION;
+      Categoria          = CATEGORIA;
+      Prioridad          = PRIORIDAD;
+      Estado             = ESTADO;
+      Responsable        = RESPONSABLE;
+      FechaAlta          = FECHA_ALTA;
+      FechaLimite        = FECHA_LIMITE;
+      FechaCierre        = FECHA_CIERRE;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LastChangedBy      = LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}

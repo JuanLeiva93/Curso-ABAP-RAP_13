@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_INCIDENCIA_13'
+@MappingRole: true
+define role ZC_INCIDENCIA_13 {
+  grant select on ZC_INCIDENCIA_13
+  where INHERITING CONDITIONS FROM ENTITY ZR_INCIDENCIA_13 REPLACING { ROOT WITH _BaseEntity };
+}

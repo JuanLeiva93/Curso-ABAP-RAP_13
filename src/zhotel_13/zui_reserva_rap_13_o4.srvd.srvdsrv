@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_RESERVA_13'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_RESERVA_13'
+  }
+}
+define service ZUI_RESERVA_RAP_13_O4 provider contracts odata_v4_ui {
+  expose ZC_RESERVA_13;
+}
